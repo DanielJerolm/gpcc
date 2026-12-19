@@ -32,7 +32,6 @@ Next to do:
 
 - fix constant definition and turn to constexpr where applicable
 
-- Add TimeSpan::Abs()
 - Add class MinMaxAvg
 - Add class MinMaxAvg specialization for TimeSpans
 
