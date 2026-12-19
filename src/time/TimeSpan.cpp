@@ -467,6 +467,42 @@ TimeSpan& TimeSpan::operator-=(TimeSpan const & rhv)
 }
 
 /**
+ * \brief Get absolute value of this @ref TimeSpan.
+ *
+ * Full arithmetic overflow checks are included.
+ *
+ * - - -
+ *
+ * __Thread safety:__\n
+ * The state of the object is not modified. Concurrent accesses are safe.
+ *
+ * __Exception safety:__\n
+ * Strong guarantee.
+ *
+ * __Thread cancellation safety:__\n
+ * No cancellation point included.
+ *
+ * - - -
+ *
+ * \return
+ * @ref TimeSpan containing the absolute value of this @ref TimeSpan.
+ */
+TimeSpan TimeSpan::Abs(void) const
+{
+  int64_t absValue = value_;
+
+  if (absValue < 0)
+  {
+    if (value_ == std::numeric_limits<int64_t>::min())
+      throw std::overflow_error("TimeSpan::Abs");
+
+    absValue = -absValue;
+  }
+
+  return TimeSpan::ns(absValue);
+}
+
+/**
  * \brief Retrieves the value of the @ref TimeSpan in nanoseconds.
  *
  * - - -
