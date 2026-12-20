@@ -102,6 +102,8 @@ class TimeSpan final
     bool operator == (TimeSpan const & rhv) const noexcept;
     bool operator != (TimeSpan const & rhv) const noexcept;
 
+    TimeSpan Abs(void) const;
+
     int64_t ns(void) const noexcept;
     int64_t us(void) const noexcept;
     int64_t ms(void) const noexcept;

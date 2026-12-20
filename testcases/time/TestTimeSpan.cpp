@@ -414,6 +414,24 @@ TEST(gpcc_time_Timespan_Tests, OperatorNotEqual)
   ASSERT_TRUE(uut1 != uut2);
   ASSERT_FALSE(uut2 != uut3);
 }
+TEST(gpcc_time_Timespan_Tests, Abs)
+{
+  TimeSpan uut = TimeSpan::ns(0);
+  EXPECT_EQ(uut.Abs().ns(), 0U);
+
+  uut = TimeSpan::ns(-1);
+  EXPECT_EQ(uut.Abs().ns(), 1U);
+
+  uut = TimeSpan::ns(1);
+  EXPECT_EQ(uut.Abs().ns(), 1U);
+
+  // Grey-box knowledge: Range of negative numbers is one more than range of positive numbers
+  uut = TimeSpan::MinRepresentableValue();
+  EXPECT_THROW((void)uut.Abs(), std::overflow_error);
+
+  uut = TimeSpan::MinRepresentableValue() + TimeSpan::ns(1);
+  EXPECT_EQ(uut.Abs().ns(), TimeSpan::MaxRepresentableValue().ns());
+}
 TEST(gpcc_time_Timespan_Tests, Get_us)
 {
   TimeSpan ts = TimeSpan::ns(NS_PER_US-1);
